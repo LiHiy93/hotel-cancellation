@@ -1,0 +1,767 @@
+{
+ "sizes": {
+  "all": 69825,
+  "train": 53264,
+  "test": 16561,
+  "train_share": 0.7628213390619406,
+  "cancel_train": 0.3574834785220787,
+  "cancel_test": 0.38397439768129943
+ },
+ "folds": [
+  {
+   "fold": 1,
+   "train": "07.2015-09.2015",
+   "valid": "10.2015-11.2015",
+   "n_train": 11702,
+   "n_valid": 7225,
+   "cancel_valid": 0.30643598615916956
+  },
+  {
+   "fold": 2,
+   "train": "07.2015-11.2015",
+   "valid": "12.2015-01.2016",
+   "n_train": 18927,
+   "n_valid": 5097,
+   "cancel_valid": 0.29939179909750835
+  },
+  {
+   "fold": 3,
+   "train": "07.2015-01.2016",
+   "valid": "02.2016-03.2016",
+   "n_train": 24024,
+   "n_valid": 8637,
+   "cancel_valid": 0.3247655435915248
+  },
+  {
+   "fold": 4,
+   "train": "07.2015-03.2016",
+   "valid": "04.2016-05.2016",
+   "n_train": 32661,
+   "n_valid": 10810,
+   "cancel_valid": 0.3673450508788159
+  },
+  {
+   "fold": 5,
+   "train": "07.2015-05.2016",
+   "valid": "06.2016-07.2016",
+   "n_train": 43471,
+   "n_valid": 9793,
+   "cancel_valid": 0.3662820381905443
+  }
+ ],
+ "repeat_md5": [
+  "4345f86f8107f2e3a6cc1065b75881d4",
+  "4345f86f8107f2e3a6cc1065b75881d4"
+ ],
+ "prt_by_status": {
+  "Canceled": 0.7275123692108038,
+  "Check-Out": 0.31474724101103596,
+  "No-Show": 0.6302414231257941
+ },
+ "country": {
+  "LR (C = 1)": {
+   "with": 0.8947851220610097,
+   "without": 0.8654593591673352
+  },
+  "HGB": {
+   "with": 0.8971320566012189,
+   "without": 0.866817495268806
+  },
+  "RF": {
+   "with": 0.903354886340404,
+   "without": 0.8691592883621067
+  }
+ },
+ "lr_path": [
+  {
+   "penalty": "L2",
+   "C": 0.0003,
+   "roc_auc": 0.8528216911291697,
+   "std": 0.02095390572475896,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 0.001,
+   "roc_auc": 0.8665308752287586,
+   "std": 0.019878134067419617,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 0.003,
+   "roc_auc": 0.8702461379821831,
+   "std": 0.023862251784547848,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 0.01,
+   "roc_auc": 0.8698376171076209,
+   "std": 0.027067118056695663,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 0.03,
+   "roc_auc": 0.8681823590254879,
+   "std": 0.028306599994321995,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 0.1,
+   "roc_auc": 0.8665417861073955,
+   "std": 0.028871126422990515,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 0.3,
+   "roc_auc": 0.8656841807244489,
+   "std": 0.02899678793817172,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 1.0,
+   "roc_auc": 0.8654593591673352,
+   "std": 0.028821169109840672,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 3.0,
+   "roc_auc": 0.8654771075213553,
+   "std": 0.02869352753874348,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L2",
+   "C": 10.0,
+   "roc_auc": 0.8653962509651107,
+   "std": 0.02870403995187563,
+   "nonzero": 77,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.0003,
+   "roc_auc": 0.7466101629234111,
+   "std": 0.045163397131268455,
+   "nonzero": 5,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.001,
+   "roc_auc": 0.7951667090429473,
+   "std": 0.05341650979410678,
+   "nonzero": 13,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.003,
+   "roc_auc": 0.8445326872846539,
+   "std": 0.024396782266649073,
+   "nonzero": 19,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.01,
+   "roc_auc": 0.8688969555867541,
+   "std": 0.023260492276040445,
+   "nonzero": 30,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.03,
+   "roc_auc": 0.8691516355801687,
+   "std": 0.02690679353005976,
+   "nonzero": 45,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.1,
+   "roc_auc": 0.8682664644397429,
+   "std": 0.028278939454604954,
+   "nonzero": 59,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 0.3,
+   "roc_auc": 0.8671175706139609,
+   "std": 0.02881268013319018,
+   "nonzero": 66,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 1.0,
+   "roc_auc": 0.8661575292152784,
+   "std": 0.02880547371679231,
+   "nonzero": 67,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 3.0,
+   "roc_auc": 0.865603339267631,
+   "std": 0.028743777265279595,
+   "nonzero": 72,
+   "total": 77
+  },
+  {
+   "penalty": "L1",
+   "C": 10.0,
+   "roc_auc": 0.8654175358206849,
+   "std": 0.02875096444945793,
+   "nonzero": 76,
+   "total": 77
+  }
+ ],
+ "lr_best_c": {
+  "L1": 0.03,
+  "L2": 0.003
+ },
+ "coef": {
+  "had_cancellations": 1.151,
+  "deposit_type_Non Refund": 1.023,
+  "deposit_type_No Deposit": -0.989,
+  "group_size": 0.824,
+  "lead_time_group_0-7": -0.624,
+  "market_segment_Online TA": 0.594,
+  "market_segment_Offline TA/TO": -0.492,
+  "has_special_requests": -0.466,
+  "customer_type_Transient": 0.418,
+  "customer_type_Transient-Party": -0.366,
+  "arrival_date_month_October": -0.307,
+  "lead_time_group_31-90": 0.29,
+  "lead_time_group_91-180": 0.243,
+  "previous_bookings_not_canceled": -0.221,
+  "lead_time": 0.199,
+  "market_segment_Direct": -0.193,
+  "has_company": -0.173,
+  "distribution_channel_Direct": -0.171,
+  "distribution_channel_Corporate": 0.153,
+  "arrival_weekday_Wednesday": -0.152,
+  "arrival_date_month_August": 0.151,
+  "arrival_weekday_Saturday": 0.136,
+  "lead_time_group_8-30": 0.126,
+  "arrival_date_month_September": -0.125,
+  "total_of_special_requests": -0.124,
+  "arrival_date_month_June": 0.12,
+  "arrival_date_month_February": 0.119,
+  "arrival_date_month_November": -0.115,
+  "lead_time_group_181-365": -0.113,
+  "meal_FB": 0.113,
+  "is_repeated_guest": -0.097,
+  "previous_cancellations": 0.097,
+  "arrival_date_month_December": -0.097,
+  "arrival_weekday_Friday": 0.087,
+  "hotel_Resort Hotel": -0.082,
+  "arrival_date_month_May": 0.08,
+  "adr": 0.079,
+  "arrival_date_month_April": 0.079,
+  "arrival_date_month_March": 0.069,
+  "meal_HB": -0.066,
+  "deposit_type_Refundable": -0.063,
+  "meal_SC": -0.059,
+  "hotel_City Hotel": 0.053,
+  "reserved_room_type_A": 0.053,
+  "lead_time_group_366+": 0.049,
+  "customer_type_Contract": -0.049,
+  "children": 0.047,
+  "reserved_room_type_G": -0.046,
+  "reserved_room_type_F": -0.045,
+  "arrival_weekday_Thursday": -0.044,
+  "total_nights": 0.043,
+  "arrival_weekday_Sunday": -0.043,
+  "stays_in_week_nights": 0.04,
+  "stays_in_weekend_nights": 0.035,
+  "arrival_date_month_January": -0.035,
+  "arrival_weekday_Monday": -0.033,
+  "customer_type_Group": -0.032,
+  "arrival_date_month_July": 0.032,
+  "days_in_waiting_list": 0.031,
+  "market_segment_Complementary": 0.025,
+  "reserved_room_type_E": 0.024,
+  "babies": 0.022,
+  "arrival_date_day_of_month": 0.02,
+  "arrival_weekday_Tuesday": 0.019,
+  "meal_BB": -0.017,
+  "reserved_room_type_B": 0.017,
+  "reserved_room_type_C": -0.015,
+  "adults": 0.015,
+  "market_segment_Groups": 0.014,
+  "market_segment_Aviation": 0.013,
+  "market_segment_Corporate": 0.01,
+  "distribution_channel_TA/TO": -0.01,
+  "has_agent": -0.01,
+  "reserved_room_type_D": -0.009,
+  "reserved_room_type_H": -0.009,
+  "reserved_room_type_infrequent_sklearn": 0.002,
+  "distribution_channel_infrequent_sklearn": -0.002
+ },
+ "coef_total": 77,
+ "tree_curve": [
+  {
+   "depth": 1,
+   "label": "1",
+   "train": 0.7492553522153763,
+   "valid": 0.6549807648278317
+  },
+  {
+   "depth": 2,
+   "label": "2",
+   "train": 0.8143510361417263,
+   "valid": 0.7502375113210147
+  },
+  {
+   "depth": 3,
+   "label": "3",
+   "train": 0.8328893433918466,
+   "valid": 0.7607195703444221
+  },
+  {
+   "depth": 4,
+   "label": "4",
+   "train": 0.865405240595017,
+   "valid": 0.8061685919451047
+  },
+  {
+   "depth": 5,
+   "label": "5",
+   "train": 0.8889480000905643,
+   "valid": 0.8340881427332846
+  },
+  {
+   "depth": 6,
+   "label": "6",
+   "train": 0.900821992805608,
+   "valid": 0.8435898771612894
+  },
+  {
+   "depth": 7,
+   "label": "7",
+   "train": 0.908833415459735,
+   "valid": 0.8459358179234193
+  },
+  {
+   "depth": 8,
+   "label": "8",
+   "train": 0.9165465710125493,
+   "valid": 0.8414361625632667
+  },
+  {
+   "depth": 9,
+   "label": "9",
+   "train": 0.9242127521927099,
+   "valid": 0.8413159147169544
+  },
+  {
+   "depth": 10,
+   "label": "10",
+   "train": 0.9319541512815496,
+   "valid": 0.8328439425443273
+  },
+  {
+   "depth": 11,
+   "label": "11",
+   "train": 0.9399216799657284,
+   "valid": 0.8241582055045031
+  },
+  {
+   "depth": 12,
+   "label": "12",
+   "train": 0.9477197972344701,
+   "valid": 0.8041559257001889
+  },
+  {
+   "depth": 13,
+   "label": "13",
+   "train": 0.9560314455319767,
+   "valid": 0.8052044451439212
+  },
+  {
+   "depth": 14,
+   "label": "14",
+   "train": 0.9638382035642399,
+   "valid": 0.7914343984495839
+  },
+  {
+   "depth": 15,
+   "label": "15",
+   "train": 0.9711004340718482,
+   "valid": 0.7787428287970288
+  },
+  {
+   "depth": 16,
+   "label": "16",
+   "train": 0.9777640680117115,
+   "valid": 0.7797206394555609
+  },
+  {
+   "depth": 17,
+   "label": "17",
+   "train": 0.9831599038022851,
+   "valid": 0.7696483618855534
+  },
+  {
+   "depth": 18,
+   "label": "18",
+   "train": 0.9874934178322816,
+   "valid": 0.7601800810930323
+  },
+  {
+   "depth": 19,
+   "label": "19",
+   "train": 0.990837218866815,
+   "valid": 0.7527389491370979
+  },
+  {
+   "depth": 20,
+   "label": "20",
+   "train": 0.9935362103084036,
+   "valid": 0.7467517607557197
+  },
+  {
+   "depth": null,
+   "label": "без огр.",
+   "train": 0.9997477610412989,
+   "valid": 0.7415047713446676
+  }
+ ],
+ "usefulness": {
+  "только исходные": {
+   "LR": 0.8321627515650316,
+   "HGB": 0.8535358040186063,
+   "RF": 0.8531574863561021
+  },
+  "все признаки": {
+   "LR": 0.8654593591673352,
+   "HGB": 0.866817495268806,
+   "RF": 0.8691592516604547
+  },
+  "без lead_time_group": {
+   "LR": 0.8554090739661089,
+   "HGB": 0.8640149761887607,
+   "RF": 0.8679247711240914
+  },
+  "без total_nights": {
+   "LR": 0.8654506750558137,
+   "HGB": 0.8650567769526823,
+   "RF": 0.8678600770847918
+  },
+  "без arrival_weekday": {
+   "LR": 0.8656285106389587,
+   "HGB": 0.8661664633966739,
+   "RF": 0.863968959932772
+  },
+  "без has_special_requests": {
+   "LR": 0.861701098699943,
+   "HGB": 0.866817495268806,
+   "RF": 0.8670919021399607
+  },
+  "без had_cancellations": {
+   "LR": 0.8655366960597789,
+   "HGB": 0.866817495268806,
+   "RF": 0.8695894083476196
+  },
+  "без group_size": {
+   "LR": 0.8538129164110153,
+   "HGB": 0.854436933178001,
+   "RF": 0.8591117166977871
+  },
+  "без has_agent, has_company": {
+   "LR": 0.864424499161325,
+   "HGB": 0.8636304159346799,
+   "RF": 0.8679088922664144
+  }
+ },
+ "best_rf": {
+  "max_features": "log2",
+  "min_samples_leaf": 20
+ },
+ "best_hgb": {
+  "learning_rate": 0.03,
+  "max_iter": 300,
+  "max_leaf_nodes": 15,
+  "min_samples_leaf": 20
+ },
+ "summary": [
+  {
+   "id": 7,
+   "group": "baseline",
+   "model": "Наиболее частый класс",
+   "params": "{}",
+   "features": "все без country",
+   "roc_auc": 0.5,
+   "roc_auc_std": 0.0,
+   "roc_auc_folds": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pr_auc": 0.3328,
+   "brier": 0.2255,
+   "f1": 0.0,
+   "recall": 0.0,
+   "fit_time": 0.1712,
+   "train_roc_auc": NaN,
+   "simplicity": 0
+  },
+  {
+   "id": 8,
+   "group": "baseline",
+   "model": "Правило: срок > 30 дн. и нет пожеланий",
+   "params": "{}",
+   "features": "все без country",
+   "roc_auc": 0.7008,
+   "roc_auc_std": 0.0154,
+   "roc_auc_folds": [
+    0.6766,
+    0.6967,
+    0.703,
+    0.703,
+    0.7247
+   ],
+   "pr_auc": NaN,
+   "brier": NaN,
+   "f1": 0.6074,
+   "recall": 0.6727,
+   "fit_time": 0.0,
+   "train_roc_auc": NaN,
+   "simplicity": 0
+  },
+  {
+   "id": 11,
+   "group": "lr_path",
+   "model": "LR, L2 (C = 0,0030)",
+   "params": "{\"C\": 0.003}",
+   "features": "все без country",
+   "roc_auc": 0.8702,
+   "roc_auc_std": 0.0239,
+   "roc_auc_folds": [
+    0.906,
+    0.8894,
+    0.8511,
+    0.8424,
+    0.8624
+   ],
+   "pr_auc": 0.8401,
+   "brier": 0.1246,
+   "f1": 0.6598,
+   "recall": 0.5142,
+   "fit_time": 0.2766,
+   "train_roc_auc": NaN,
+   "simplicity": 1
+  },
+  {
+   "id": 23,
+   "group": "lr_path",
+   "model": "LR, L1 (C = 0,0300)",
+   "params": "{\"C\": 0.03}",
+   "features": "все без country",
+   "roc_auc": 0.8692,
+   "roc_auc_std": 0.0269,
+   "roc_auc_folds": [
+    0.9093,
+    0.8895,
+    0.8492,
+    0.8352,
+    0.8625
+   ],
+   "pr_auc": 0.8415,
+   "brier": 0.1191,
+   "f1": 0.684,
+   "recall": 0.5503,
+   "fit_time": 0.4845,
+   "train_roc_auc": NaN,
+   "simplicity": 1
+  },
+  {
+   "id": 30,
+   "group": "knn",
+   "model": "kNN (k = 100)",
+   "params": "{\"n_neighbors\": 100}",
+   "features": "все без country",
+   "roc_auc": 0.8238,
+   "roc_auc_std": 0.0236,
+   "roc_auc_folds": [
+    0.7877,
+    0.8265,
+    0.8288,
+    0.8151,
+    0.8609
+   ],
+   "pr_auc": 0.7815,
+   "brier": 0.1423,
+   "f1": 0.6059,
+   "recall": 0.4536,
+   "fit_time": 0.1785,
+   "train_roc_auc": NaN,
+   "simplicity": 3
+  },
+  {
+   "id": 37,
+   "group": "tree_depth",
+   "model": "Дерево (глубина 7)",
+   "params": "{\"max_depth\": 7}",
+   "features": "все без country",
+   "roc_auc": 0.8459,
+   "roc_auc_std": 0.0267,
+   "roc_auc_folds": [
+    0.8851,
+    0.8655,
+    0.8134,
+    0.8214,
+    0.8442
+   ],
+   "pr_auc": 0.7984,
+   "brier": 0.1206,
+   "f1": 0.7041,
+   "recall": 0.5818,
+   "fit_time": 0.2497,
+   "train_roc_auc": 0.9088,
+   "simplicity": 2
+  },
+  {
+   "id": 51,
+   "group": "tree_depth",
+   "model": "Дерево без огр. глубины",
+   "params": "{\"max_depth\": null}",
+   "features": "все без country",
+   "roc_auc": 0.7415,
+   "roc_auc_std": 0.0498,
+   "roc_auc_folds": [
+    0.8092,
+    0.7948,
+    0.7039,
+    0.7063,
+    0.6932
+   ],
+   "pr_auc": 0.5503,
+   "brier": 0.2326,
+   "f1": 0.6469,
+   "recall": 0.6487,
+   "fit_time": 0.3749,
+   "train_roc_auc": 0.9997,
+   "simplicity": 2
+  },
+  {
+   "id": 52,
+   "group": "ensemble",
+   "model": "Случайный лес (по умолчанию)",
+   "params": "{\"n_estimators\": 300}",
+   "features": "все без country",
+   "roc_auc": 0.8692,
+   "roc_auc_std": 0.0281,
+   "roc_auc_folds": [
+    0.9188,
+    0.8811,
+    0.8426,
+    0.8543,
+    0.849
+   ],
+   "pr_auc": 0.8382,
+   "brier": 0.1191,
+   "f1": 0.7032,
+   "recall": 0.5868,
+   "fit_time": 3.5572,
+   "train_roc_auc": NaN,
+   "simplicity": 4
+  },
+  {
+   "id": 87,
+   "group": "tuning",
+   "model": "Случайный лес (подбор)",
+   "params": "{\"max_features\": \"log2\", \"min_samples_leaf\": 20}",
+   "features": "все без country",
+   "roc_auc": 0.877,
+   "roc_auc_std": 0.023,
+   "roc_auc_folds": [
+    0.9136,
+    0.891,
+    0.849,
+    0.86,
+    0.8714
+   ],
+   "pr_auc": 0.8476,
+   "brier": 0.119,
+   "f1": 0.6873,
+   "recall": 0.5458,
+   "fit_time": 2.2743,
+   "train_roc_auc": NaN,
+   "simplicity": 4
+  },
+  {
+   "id": 53,
+   "group": "ensemble",
+   "model": "Град. бустинг (по умолчанию)",
+   "params": "{}",
+   "features": "все без country",
+   "roc_auc": 0.8668,
+   "roc_auc_std": 0.0247,
+   "roc_auc_folds": [
+    0.9109,
+    0.8771,
+    0.8521,
+    0.8453,
+    0.8487
+   ],
+   "pr_auc": 0.8422,
+   "brier": 0.1182,
+   "f1": 0.7189,
+   "recall": 0.6208,
+   "fit_time": 1.1366,
+   "train_roc_auc": NaN,
+   "simplicity": 5
+  },
+  {
+   "id": 99,
+   "group": "tuning",
+   "model": "Град. бустинг (подбор)",
+   "params": "{\"learning_rate\": 0.03, \"max_iter\": 300, \"max_leaf_nodes\": 15, \"min_samples_leaf\": 20}",
+   "features": "все без country",
+   "roc_auc": 0.8721,
+   "roc_auc_std": 0.0228,
+   "roc_auc_folds": [
+    0.9133,
+    0.8748,
+    0.8559,
+    0.8475,
+    0.8688
+   ],
+   "pr_auc": 0.8488,
+   "brier": 0.1156,
+   "f1": 0.7251,
+   "recall": 0.617,
+   "fit_time": 2.2988,
+   "train_roc_auc": NaN,
+   "simplicity": 5
+  }
+ ],
+ "chosen": "Случайный лес (подбор)",
+ "versions": {
+  "sklearn": "1.9.1",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+ }
+}

@@ -1,0 +1,53 @@
+@startuml
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 14
+skinparam dpi 200
+skinparam shadowing false
+skinparam maxMessageSize 120
+skinparam ParticipantPadding 4
+skinparam BoxPadding 2
+skinparam sequence {
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #4C72B0
+  LifeLineBorderColor #888888
+}
+hide footbox
+autonumber
+
+participant "PMS" as pms
+participant "Prefect" as orch
+participant "Приём и\nпроверка" as ing
+participant "Подготовка\nпризнаков" as prep
+participant "ML-\nмодуль" as ml
+participant "Расчёт\nпоказателей" as kpi
+database "Витрина" as mart
+actor "Ревеню-\nменеджер" as rm
+
+pms -> ing : порция batch_XX.csv без меток
+orch -> ing : запуск по расписанию
+activate ing
+ing -> ing : версия в DVC, проверка качества
+ing -> mart : отчёт о проверке
+alt критическое нарушение
+  ing --> orch : порция отклонена
+  orch -> orch : уведомление ML-инженеру
+else порция принята
+  ing -> prep : проверенные записи
+  deactivate ing
+  activate prep
+  prep -> prep : очистка, признаки с параметрами обучения
+  prep -> ml : таблица признаков
+  deactivate prep
+  activate ml
+  ml -> ml : загрузка модели из MLflow
+  ml -> mart : вероятность отмены, риск
+  deactivate ml
+  orch -> kpi : пересчёт показателей
+  activate kpi
+  kpi -> mart : чтение прогнозов и меток
+  kpi -> mart : показатели порции
+  deactivate kpi
+end
+rm -> mart : открыть панель Grafana
+mart --> rm : показатели и брони высокого риска
+@enduml

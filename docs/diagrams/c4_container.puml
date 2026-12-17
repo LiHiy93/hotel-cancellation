@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+!include <C4/C4_Container>
+skinparam defaultFontName "Liberation Sans"
+skinparam dpi 200
+HIDE_STEREOTYPE()
+
+System_Ext(pms, "PMS отеля", "Источник броней")
+
+System_Boundary(sys, "Система прогнозирования отмен бронирований") {
+  Container(orch, "Оркестратор", "Prefect", "Запускает обработку новой порции по расписанию")
+  Container(ingest, "Приём и проверка данных", "Python, pandas, Pandera", "Читает порцию, проверяет требования к качеству")
+  ContainerDb(raw, "Хранилище данных", "Файлы, Git и DVC", "Исходный набор, порции, метки, их версии")
+  Container(api, "API прогноза", "FastAPI", "Вероятность отмены одной брони по запросу")
+  Container(prep, "Подготовка данных и признаков", "scikit-learn Pipeline", "Очистка, новые признаки, кодирование")
+  Container(ml, "ML-модуль", "CatBoost, scikit-learn", "Обучение модели и прогноз вероятности отмены")
+  ContainerDb(reg, "Реестр моделей", "MLflow", "Модели, параметры, метрики, версии данных")
+  Container(kpi, "Расчёт показателей", "Python, Evidently", "Ключевые показатели и дрейф по порции")
+  ContainerDb(mart, "Витрина", "PostgreSQL", "Прогнозы, показатели, журнал проверок")
+  Container(dash, "Панель", "Grafana", "Показатели, их динамика, брони высокого риска")
+}
+Person(mle, "ML-инженер")
+Person(rm, "Ревеню-менеджер")
+
+Rel(pms, ingest, "Порция броней", "CSV")
+Rel(pms, api, "Новая бронь", "HTTPS, JSON")
+Rel(orch, ingest, "Запуск потока")
+Rel(ingest, raw, "Сохраняет порцию")
+Rel(ingest, prep, "Проверенные записи")
+Rel(api, prep, "Признаки брони")
+Rel(api, reg, "Загружает модель")
+Rel(prep, ml, "Таблица признаков")
+Rel(ml, reg, "Регистрирует и загружает модель")
+Rel(ml, mart, "Прогнозы")
+Rel(orch, kpi, "Запуск пересчёта")
+Rel(kpi, mart, "Читает прогнозы, пишет показатели")
+Rel(dash, mart, "Запросы", "SQL")
+Rel_U(rm, dash, "Смотрит", "браузер")
+Rel_U(mle, reg, "Выпускает модель")
+@enduml

@@ -1,0 +1,22 @@
+[project]
+name = "hotel-cancellation"
+version = "0.3.0"
+description = "Система анализа бронирований отелей для прогнозирования отмены бронирования"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "dvc>=3.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "scipy>=1.10",
+    "jupyter>=1.0",
+    "scikit-learn>=1.8",
+    "joblib>=1.4",
+    "starlette>=0.40",
+    "pydantic>=2.0",
+    "uvicorn>=0.30",
+    "requests>=2.30",
+    "pytest>=8.0",
+]

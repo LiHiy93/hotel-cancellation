@@ -1,0 +1,81 @@
+stages:
+  split:
+    cmd: python src/data/split.py
+    deps:
+      - data/raw/hotel_bookings.csv
+      - src/data/split.py
+    params:
+      - split
+    outs:
+      - data/initial
+      - data/incoming
+      - data/labels
+  features:
+    cmd: >-
+      python -m src.features.build data/initial/initial.csv
+      data/features/initial.csv
+    deps:
+      - data/initial/initial.csv
+      - src/features/build.py
+    params:
+      - features
+    outs:
+      - data/features/initial.csv
+      - data/features/initial_quality.json
+  experiments:
+    cmd: python -m src.models.experiments
+    deps:
+      - data/initial/initial.csv
+      - data/features/initial.csv
+      - src/features/build.py
+      - src/models/validation.py
+      - src/models/experiments.py
+    params:
+      - train.test_start
+      - train.n_splits
+      - train.random_state
+    outs:
+      - reports/experiments.csv:
+          cache: false
+      - reports/pr3_results.json:
+          cache: false
+      - reports/figures/pr3_regularization.png:
+          cache: false
+      - reports/figures/pr3_coefficients.png:
+          cache: false
+      - reports/figures/pr3_tree_depth.png:
+          cache: false
+      - reports/figures/pr3_models.png:
+          cache: false
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - data/features/initial.csv
+      - src/features/build.py
+      - src/models/validation.py
+      - src/models/train.py
+    params:
+      - train
+      - evaluate.threshold
+    outs:
+      - models/model_v1.joblib
+      - models/model_v1.json:
+          cache: false
+  batches:
+    cmd: python -m src.monitoring.batches replay
+    deps:
+      - data/incoming
+      - data/labels
+      - data/features/initial.csv
+      - models/model_v1.joblib
+      - models/model_v1.json
+      - src/features/build.py
+      - src/models/predict.py
+      - src/monitoring/batches.py
+    params:
+      - split
+      - features
+      - serving
+      - monitoring
+    outs:
+      - data/mart/mart.sqlite

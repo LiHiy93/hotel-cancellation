@@ -1,0 +1,360 @@
+{
+ "rows": 70389,
+ "cols": 32,
+ "date_min": "01.07.2015",
+ "date_max": "31.10.2016",
+ "nunique": {
+  "hotel": 2,
+  "is_canceled": 2,
+  "lead_time": 426,
+  "arrival_date_year": 2,
+  "arrival_date_month": 12,
+  "arrival_date_week_number": 53,
+  "arrival_date_day_of_month": 31,
+  "stays_in_weekend_nights": 17,
+  "stays_in_week_nights": 32,
+  "adults": 14,
+  "children": 5,
+  "babies": 5,
+  "meal": 5,
+  "country": 155,
+  "market_segment": 8,
+  "distribution_channel": 5,
+  "is_repeated_guest": 2,
+  "previous_cancellations": 15,
+  "previous_bookings_not_canceled": 50,
+  "reserved_room_type": 10,
+  "assigned_room_type": 12,
+  "booking_changes": 20,
+  "deposit_type": 3,
+  "agent": 263,
+  "company": 272,
+  "days_in_waiting_list": 100,
+  "customer_type": 4,
+  "adr": 6452,
+  "required_car_parking_spaces": 3,
+  "total_of_special_requests": 6,
+  "reservation_status": 3,
+  "reservation_status_date": 624
+ },
+ "target_counts": {
+  "0": 44944,
+  "1": 25445
+ },
+ "target_share": 36.1,
+ "cancel_by_hotel": {
+  "City Hotel": 41.1,
+  "Resort Hotel": 26.8
+ },
+ "monthly_min": [
+  "01.2016",
+  13.5
+ ],
+ "monthly_max": [
+  "07.2015",
+  67.2
+ ],
+ "missing": {
+  "children": [
+   4,
+   0.0
+  ],
+  "country": [
+   351,
+   0.5
+  ],
+  "agent": [
+   9179,
+   13.0
+  ],
+  "company": [
+   66465,
+   94.4
+  ]
+ },
+ "dup_extra": 21164,
+ "dup_extra_share": 30.1,
+ "dup_cancel": 58.4,
+ "nodup_cancel": 23.1,
+ "dup_nonrefund": 9435,
+ "impossible": {
+  "adr < 0": 0,
+  "adr > 1000": 1,
+  "adr = 0": 1323,
+  "гостей 0": 79,
+  "взрослых 0 при детях": 140,
+  "ночей 0": 481,
+  "взрослых больше 10": 12,
+  "младенцев больше 3": 2,
+  "meal = Undefined": 605,
+  "market_segment = Undefined": 2,
+  "distribution_channel = Undefined": 5
+ },
+ "adr_max": 5400.0,
+ "adr_q99": 236.0,
+ "lead_max": 737,
+ "lead_q99": 412.0,
+ "nights_max": 69,
+ "iqr": {
+  "lead_time": 1451,
+  "adr": 1993,
+  "nights": 3146
+ },
+ "lead_rate": {
+  "0–7": 10.2,
+  "8–30": 26.4,
+  "31–90": 36.1,
+  "91–180": 43.1,
+  "181–365": 56.4,
+  "366+": 74.1
+ },
+ "lead_median": {
+  "canceled": 113.0,
+  "not_canceled": 44.0
+ },
+ "cat_rates": {
+  "deposit_type": {
+   "Refundable": 6.8,
+   "No Deposit": 26.3,
+   "Non Refund": 99.1
+  },
+  "market_segment": {
+   "Complementary": 11.3,
+   "Direct": 15.1,
+   "Corporate": 16.6,
+   "Aviation": 21.9,
+   "Online TA": 33.5,
+   "Offline TA/TO": 34.5,
+   "Groups": 62.0
+  },
+  "customer_type": {
+   "Group": 12.3,
+   "Transient-Party": 28.3,
+   "Contract": 34.7,
+   "Transient": 39.3
+  },
+  "total_of_special_requests": {
+   "3+": 17.0,
+   "2": 18.9,
+   "1": 17.4,
+   "0": 46.8
+  }
+ },
+ "cat_sizes": {
+  "deposit_type": {
+   "Refundable": 133,
+   "No Deposit": 60699,
+   "Non Refund": 9557
+  },
+  "market_segment": {
+   "Complementary": 434,
+   "Direct": 7155,
+   "Corporate": 3290,
+   "Aviation": 114,
+   "Online TA": 29275,
+   "Offline TA/TO": 17199,
+   "Groups": 12920
+  },
+  "customer_type": {
+   "Group": 317,
+   "Transient-Party": 18085,
+   "Contract": 3409,
+   "Transient": 48578
+  },
+  "total_of_special_requests": {
+   "3+": 1203,
+   "2": 6587,
+   "1": 17996,
+   "0": 44603
+  }
+ },
+ "top_pairs": [
+  [
+   "is_repeated_guest",
+   "previous_bookings_not_canceled",
+   0.67
+  ],
+  [
+   "lead_time",
+   "stays_in_week_nights",
+   0.29
+  ],
+  [
+   "children",
+   "adr",
+   0.26
+  ],
+  [
+   "adults",
+   "adr",
+   0.25
+  ],
+  [
+   "lead_time",
+   "previous_cancellations",
+   0.25
+  ],
+  [
+   "stays_in_weekend_nights",
+   "stays_in_week_nights",
+   0.23
+  ]
+ ],
+ "target_corr": {
+  "lead_time": 0.33,
+  "arrival_date_week_number": 0.01,
+  "stays_in_weekend_nights": -0.02,
+  "stays_in_week_nights": 0.02,
+  "adults": 0.05,
+  "children": -0.02,
+  "babies": -0.03,
+  "is_repeated_guest": -0.05,
+  "previous_cancellations": 0.38,
+  "previous_bookings_not_canceled": -0.1,
+  "booking_changes": -0.19,
+  "days_in_waiting_list": 0.13,
+  "adr": 0.02,
+  "required_car_parking_spaces": -0.2,
+  "total_of_special_requests": -0.28
+ },
+ "cramers": {
+  "hotel~reserved_room_type": 0.33,
+  "market_segment~distribution_channel": 0.68,
+  "market_segment~deposit_type": 0.36
+ },
+ "cramers_target": {
+  "hotel": 0.14,
+  "meal": 0.06,
+  "market_segment": 0.29,
+  "distribution_channel": 0.17,
+  "deposit_type": 0.52,
+  "customer_type": 0.11,
+  "reserved_room_type": 0.1,
+  "country": 0.41
+ },
+ "month_week_corr": 0.995,
+ "status_table": {
+  "0": {
+   "Canceled": 0,
+   "Check-Out": 44944,
+   "No-Show": 0
+  },
+  "1": {
+   "Canceled": 24658,
+   "Check-Out": 0,
+   "No-Show": 787
+  }
+ },
+ "status_lag": {
+  "canceled_max": 0,
+  "canceled_median": -48.0,
+  "not_canceled_min": 0
+ },
+ "room_changed": {
+  "share": 14.5,
+  "cancel_changed": 4.4,
+  "cancel_same": 41.5
+ },
+ "parking": {
+  "rows": 4676,
+  "cancel": 0.0
+ },
+ "booking_changes": {
+  "zero": 39.9,
+  "nonzero": 14.1
+ },
+ "country_prt": {
+  "share": 46.3,
+  "cancel_prt": 56.6,
+  "cancel_other": 18.5
+ },
+ "hyp": {
+  "H1": {
+   "test": "Манна–Уитни",
+   "stat": 798730860.0,
+   "p": 0.0
+  },
+  "H2": {
+   "test": "хи-квадрат",
+   "stat": 5964.6,
+   "p": 0.0,
+   "rate_yes": 17.8,
+   "rate_no": 46.8,
+   "n_yes": 25786
+  },
+  "H3": {
+   "test": "хи-квадрат",
+   "stat": 10273.4,
+   "p": 0.0,
+   "rate_yes": 95.8,
+   "rate_no": 30.5,
+   "n_yes": 6090
+  },
+  "H4": {
+   "test": "хи-квадрат",
+   "stat": 18995.5,
+   "p": 0.0,
+   "rate_yes": 99.1,
+   "rate_no": 26.3,
+   "n_yes": 9557,
+   "groups_share": 97.9,
+   "dup_share": 98.7
+  }
+ },
+ "same_size_rate": {
+  "1": 22.7,
+  "2–5": 32.6,
+  "6–10": 43.0,
+  "больше 10": 80.0
+ },
+ "nights_rate": {
+  "0": 4.2,
+  "1": 24.8,
+  "2–3": 42.6,
+  "4–7": 34.2,
+  "8–14": 29.6,
+  "больше 14": 54.8
+ },
+ "weekday_rate": {
+  "0": 32.6,
+  "1": 31.7,
+  "2": 34.6,
+  "3": 41.0,
+  "4": 40.4,
+  "5": 38.4,
+  "6": 31.3
+ },
+ "month_rate": {
+  "1": 24.8,
+  "2": 34.4,
+  "3": 30.6,
+  "4": 38.0,
+  "5": 35.0,
+  "6": 39.6,
+  "7": 37.5,
+  "8": 38.2,
+  "9": 39.2,
+  "10": 38.0,
+  "11": 20.8,
+  "12": 33.3
+ },
+ "agent_rate": {
+  "False": 19.0,
+  "True": 38.7
+ },
+ "company_rate": {
+  "False": 37.3,
+  "True": 15.9
+ },
+ "agent_na_segments": {
+  "Direct": 3827,
+  "Corporate": 2758,
+  "Groups": 1723
+ },
+ "adr0_complementary": 397,
+ "prev_cancel_dup_share": 84.6,
+ "prev_cancel_nodup_rate": [
+  935,
+  72.6
+ ]
+}

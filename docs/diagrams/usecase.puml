@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 13
+skinparam dpi 200
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #4C72B0
+}
+skinparam actorBorderColor #333333
+skinparam packageStyle rectangle
+left to right direction
+
+actor "PMS отеля" as pms
+actor "Ревеню-менеджер" as rm
+actor "ML-инженер" as mle
+
+rectangle "Система прогнозирования отмен бронирований" {
+  usecase "Загрузить новую порцию броней" as UC1
+  usecase "Проверить качество данных" as UC2
+  usecase "Получить прогнозы для порции" as UC3
+  usecase "Пересчитать ключевые показатели" as UC4
+  usecase "Передать метки прошедших броней" as UC5
+  usecase "Получить прогноз по одной брони" as UC6
+  usecase "Просмотреть показатели и их динамику" as UC7
+  usecase "Просмотреть брони высокого риска" as UC8
+  usecase "Обучить и выпустить модель" as UC9
+  usecase "Просмотреть отчёты о проверке и дрейфе" as UC10
+}
+
+pms --> UC1
+pms --> UC5
+pms --> UC6
+UC1 ..> UC4 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC1 ..> UC2 : <<include>>
+rm --> UC7
+rm --> UC8
+UC9 <-- mle
+UC10 <-- mle
+@enduml

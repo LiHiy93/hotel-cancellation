@@ -1,0 +1,49 @@
+@startuml
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 14
+skinparam dpi 200
+skinparam shadowing false
+skinparam NodeBackgroundColor #F2F2F2
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam DatabaseBackgroundColor #FFFFFF
+
+node "Компьютер ревеню-менеджера" as rm_pc <<device>> {
+  node "Браузер" as browser <<execution environment>>
+}
+
+node "Сервер PMS отеля" as pms_srv <<device>> {
+  node "Модуль бронирования" as pms <<execution environment>>
+  artifact "Ночная выгрузка\nbatch_XX.csv и метки" as export
+}
+
+node "Сервер системы\nLinux, 2 vCPU, 8 ГБ ОЗУ, SSD 50 ГБ" as srv <<device>> {
+  node "Python 3.13, окружение uv" as py <<execution environment>> {
+    component "Сервис uvicorn, порт 8000\nsrc/api: /predict, /dashboard,\n/api/batches, /api/high-risk" as api <<process>>
+    component "Планировщик cron\nежедневно в 02:00" as cron <<process>>
+    component "Пакетная обработка\nsrc/monitoring/batches.py" as batch <<process>>
+  }
+  artifact "Файлы данных\ndata/incoming, data/labels,\ndata/features" as files
+  artifact "Модель\nmodel_v1.joblib,\nmodel_v1.json (порог 0,35)" as model
+  database "Витрина\nSQLite mart.sqlite\n(в эксплуатации PostgreSQL)" as mart
+}
+
+node "Компьютер ML-инженера" as ml_pc <<device>> {
+  node "Git, DVC, uv" as tools <<execution environment>>
+}
+
+node "Хранилище DVC\nсетевой диск" as storage_srv <<device>> {
+  database "dvc-storage\nверсии данных и моделей" as storage <<storage>>
+}
+
+browser --> api : HTTPS,\nGET /dashboard
+pms --> api : HTTPS, JSON,\nPOST /predict
+export --> files : SFTP, CSV,\nкаждую ночь
+cron --> batch : запуск
+batch --> files : читает
+batch --> model : загружает
+api --> model : загружает
+batch --> mart : прогнозы,\nпоказатели, PSI
+api --> mart : SQL
+files ..> storage : dvc push / pull
+tools --> storage : SSH: git push,\ndvc push / pull
+@enduml

@@ -1,0 +1,42 @@
+split:
+  initial_end: "2016-10-31"   # последний день заезда исходной части
+  batch_months: 2             # длина периода одной порции, месяцев
+  label_columns:              # поля, неизвестные при поступлении порции
+    - is_canceled
+    - reservation_status
+    - reservation_status_date
+
+features:
+  max_missing_share: 0.01     # Q-08: доля пропусков children, country
+  max_excluded_share: 0.05    # Q-09: доля исключённых записей
+
+train:
+  test_start: "2016-08-01"    # тест: заезды 01.08-31.10.2016
+  n_splits: 5                 # блоков кросс-валидации по месяцам
+  random_state: 42
+  model:                      # итоговая модель (по experiments.py)
+    n_estimators: 300
+    max_features: log2
+    min_samples_leaf: 20
+
+evaluate:
+  threshold: 0.35             # порог по функции ожидаемых потерь
+  cost_fp_nights: 2           # цена ложной тревоги: переселение, ночей
+
+serving:
+  model: models/model_v1.joblib
+  model_info: models/model_v1.json
+  mart: data/mart/mart.sqlite # витрина прогнозов и показателей
+  risk_medium: 0.15           # граница низкого и среднего риска
+  host: 127.0.0.1
+  port: 8000
+
+monitoring:
+  reference_auc: 0.843        # ROC-AUC модели на тестовой выборке
+  psi_features: [lead_time, adr, market_segment, deposit_type, country]
+  psi_bins: 10                # децили числовых признаков
+  psi_top_countries: 15       # остальные страны -> Other
+  psi_limit: 0.2              # PSI > 0,2 - дрейф признака
+  structure_features: [deposit_type, market_segment]  # структура броней
+  drift_pp: 5                 # отклонение доли отмен, п. п.
+  auc_drop: 0.03              # допустимое падение ROC-AUC

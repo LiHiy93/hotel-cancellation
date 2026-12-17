@@ -1,0 +1,38 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: python src/data/split.py
+    deps:
+    - path: data/raw/hotel_bookings.csv
+      hash: md5
+      md5: 5bf588c5a949443e021fb7c847d31b27
+      size: 16855599
+    - path: src/data/split.py
+      hash: md5
+      md5: 269919421c211dffbf60cb7608c86235
+      size: 4375
+    params:
+      params.yaml:
+        split:
+          initial_end: '2016-10-31'
+          batch_months: 2
+          label_columns:
+          - is_canceled
+          - reservation_status
+          - reservation_status_date
+    outs:
+    - path: data/incoming
+      hash: md5
+      md5: 372a7f6fbdb679fb6040a1a5eec61a74.dir
+      size: 6108039
+      nfiles: 5
+    - path: data/initial
+      hash: md5
+      md5: 0f43178e60f2fee561f55982d40cb8fd.dir
+      size: 10447284
+      nfiles: 1
+    - path: data/labels
+      hash: md5
+      md5: 154d71f6a9a9dc37a649de22d2aa961b.dir
+      size: 1419815
+      nfiles: 5

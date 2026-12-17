@@ -1,0 +1,67 @@
+{
+ "version": "v1",
+ "trained": "2026-11-08",
+ "algorithm": "RandomForestClassifier",
+ "params": {
+  "n_estimators": 300,
+  "max_features": "log2",
+  "min_samples_leaf": 20,
+  "random_state": 42
+ },
+ "data": {
+  "file": "data/features/initial.csv",
+  "md5": "4345f86f8107f2e3a6cc1065b75881d4",
+  "train_period": "01.07.2015-31.07.2016",
+  "rows": 53264,
+  "cancel_share": 0.3575
+ },
+ "features": {
+  "numeric": [
+   "lead_time",
+   "arrival_date_day_of_month",
+   "stays_in_weekend_nights",
+   "stays_in_week_nights",
+   "adults",
+   "children",
+   "babies",
+   "is_repeated_guest",
+   "previous_cancellations",
+   "previous_bookings_not_canceled",
+   "days_in_waiting_list",
+   "adr",
+   "total_of_special_requests",
+   "total_nights",
+   "has_special_requests",
+   "had_cancellations",
+   "group_size",
+   "has_agent",
+   "has_company"
+  ],
+  "categorical": [
+   "hotel",
+   "arrival_date_month",
+   "meal",
+   "market_segment",
+   "distribution_channel",
+   "reserved_room_type",
+   "deposit_type",
+   "customer_type",
+   "lead_time_group",
+   "arrival_weekday"
+  ]
+ },
+ "cv": {
+  "scheme": "5 блоков по месяцам заезда",
+  "roc_auc": 0.877,
+  "roc_auc_std": 0.023,
+  "pr_auc": 0.8476,
+  "brier": 0.119
+ },
+ "threshold": 0.35,
+ "versions": {
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+ }
+}

@@ -1,0 +1,45 @@
+@startuml
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 14
+skinparam dpi 200
+skinparam shadowing false
+skinparam ActivityBackgroundColor #EEF3FA
+skinparam ActivityBorderColor #4C72B0
+skinparam ActivityDiamondBackgroundColor #FFF4E5
+skinparam ActivityDiamondBorderColor #C9822B
+skinparam ArrowColor #333333
+
+start
+:Загрузка файла и приведение типов;
+note right
+  обучение — data/initial/initial.csv
+  новая порция — data/incoming/batch_XX.csv
+end note
+:Проверка схемы: состав столбцов,
+типы, уникальность booking_id;
+if (Схема нарушена?) then (да)
+  :Отчёт о проверке,
+  порция отклонена;
+  stop
+else (нет)
+endif
+:Проверка значений, исключение
+записей с нарушениями, отчёт;
+if (Исключено больше 5 % записей?) then (да)
+  :Порция отклонена;
+  stop
+else (нет)
+endif
+:Очистка и формирование новых признаков;
+if (Режим?) then (обучение)
+  :Оценка и сохранение параметров
+  кодирования и масштабирования;
+else (новая порция)
+  :Загрузка сохранённых
+  параметров;
+endif
+:Кодирование и масштабирование,
+исключение полей с утечкой;
+:Сохранение таблицы признаков;
+stop
+@enduml
